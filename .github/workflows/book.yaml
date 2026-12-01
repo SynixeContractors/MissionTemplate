@@ -28,7 +28,10 @@ jobs:
           key: book
 
       - name: Setup mdBook
-        run: cargo install mdbook mdbook-admonish
+        # mdbook-admonish does not support mdbook 0.5 yet (tommilligan/mdbook-admonish#233), unpin when it does
+        run: |
+          cargo install mdbook --version "^0.4"
+          cargo install mdbook-admonish
 
       - run: mdbook build
 
